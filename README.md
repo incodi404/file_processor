@@ -190,25 +190,9 @@ The **watch → enqueue → reconcile** pattern in this project directly mirrors
 
 ---
 
-## Roadmap
-
-- [ ] Add file type filtering (e.g. process only `.txt`, `.json`)
-- [ ] Persist results to a file or database
-- [ ] Expose metrics via HTTP (`/metrics` endpoint)
-- [ ] Add retry logic with exponential backoff
-- [ ] Replace polling watcher with `fsnotify` for event-driven detection
-- [ ] Write unit tests for `processor` and `worker` packages
-
----
-
 ## Author
 
-**incodi404** — building toward Go-based Kubernetes operators, one project at a time.
+**incodi404**
 
 [![GitHub](https://img.shields.io/badge/GitHub-incodi404-black?style=flat&logo=github)](https://github.com/incodi404)
 
----
-
-## License
-
-This project is open source and available under the [MIT License](LICENSE).
