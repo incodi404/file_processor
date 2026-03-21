@@ -167,7 +167,7 @@ Edit the constants in `main.go`:
 
 | Variable | Default | Description |
 |---|---|---|
-| `workDir` | `./incoming` | Directory to watch for new files |
+| `workDir` | `./home` | Directory to watch for new files |
 | `workerCount` | `5` | Number of concurrent worker goroutines |
 
 ---
