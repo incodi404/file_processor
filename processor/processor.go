@@ -5,6 +5,8 @@ import (
 	"os"
 	"strings"
 	"time"
+
+	hashcal "github.com/incodi404/file_processor/hashCal"
 )
 
 /*
@@ -18,6 +20,7 @@ Timer start => Getting file => extract content => analysis => return
 type AnalyzedData struct {
 	Lines int32
 	Words int32
+	MD5   string
 }
 
 // ProcessResult is the output of the processor
@@ -58,6 +61,8 @@ func ProcessFile(filename string) ProcessResult {
 	lines := strings.Split(text, "\n") // DT => Array
 	words := strings.Fields(text)      // DT => Array
 
+	hashString := hashcal.HashCal(filename) // getting MD5 hash
+
 	// returning result
 	return ProcessResult{
 		Filename: filename,
@@ -66,6 +71,7 @@ func ProcessFile(filename string) ProcessResult {
 		Data: AnalyzedData{
 			Lines: int32(len(lines)), // typecasting to int32()
 			Words: int32(len(words)),
+			MD5:   hashString,
 		},
 		Duration: time.Since(start),
 	}

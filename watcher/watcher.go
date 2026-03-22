@@ -6,6 +6,8 @@ import (
 	"os"
 	"path/filepath"
 	"time"
+
+	hashcal "github.com/incodi404/file_processor/hashCal"
 )
 
 /*
@@ -14,7 +16,7 @@ This is a watcher function that continuously keep eye on the given folder. If th
 */
 func StartWatcher(ctx context.Context, dir string, job chan<- string) {
 	// initializing the map
-	seen := make(map[string]bool)
+	seen := make(map[string]string)
 	// initializing timer
 	timer := time.NewTicker(1 * time.Second)
 	defer timer.Stop()
@@ -41,19 +43,22 @@ func StartWatcher(ctx context.Context, dir string, job chan<- string) {
 				// total filepath
 				fullPath := filepath.Join(dir, entry.Name())
 
+				// calculating hash
+				md5Hash := hashcal.HashCal(fullPath)
+
 				// if the file is not visited till now
-				if !seen[fullPath] {
+				if seen[fullPath] != md5Hash {
 					// checking if it is subdir
 					if entry.IsDir() {
 						fmt.Printf("[INFO] %s is a subdirectory, skipping...\n", entry.Name())
-						seen[fullPath] = true
+						seen[fullPath] = md5Hash
 						continue
 					}
 
 					select {
 					case job <- fullPath:
 						fmt.Printf("[INFO] %s has been enqueued\n", fullPath)
-						seen[fullPath] = true
+						seen[fullPath] = md5Hash
 					case <-ctx.Done():
 						fmt.Printf("[INFO] Shutting down the watcher while enqueuing a file")
 						return

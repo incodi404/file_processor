@@ -45,11 +45,17 @@ func main() {
 				status = "ERROR"
 			}
 
-			fmt.Printf("Status: %s | Filename: %s | Message: %s | Duration: %s\n",
+			fmt.Printf("[FILE INFO] Status: %s | Filename: %s | Message: %s | Duration: %s\n",
 				status,
 				result.Filename,
 				result.Message,
 				result.Duration.Round(1*1000*1000), // to MS
+			)
+
+			fmt.Printf("[ANALYZED INFO] Lines: %d | Words: %d | MD5 Hash: %s\n",
+				result.Data.Lines,
+				result.Data.Words,
+				result.Data.MD5,
 			)
 		}
 	}()
